@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat Travail JavaScript</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; background: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; }
+        .resultat { background: #e8f4fd; padding: 10px; border-left: 5px solid #3498db; margin-bottom: 20px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Résultats des fonctions JavaScript</h1>
+    <div id="affichage"></div>
+</div>
+
+<script>
+    // --- 1. LES FONCTIONS ---
+    const inverserChaine = (str) => str.split('').reverse().join('');
+    const compterCaracteres = (str) => str.length;
+    const capitaliserMots = (phrase) => phrase.split(' ').map(m => m.charAt(0).toUpperCase() + m.slice(1)).join(' ');
+    
+    const trouverMax = (tab) => Math.max(...tab);
+    const trouverMin = (tab) => Math.min(...tab);
+    const sommeTableau = (tab) => tab.reduce((acc, curr) => acc + curr, 0);
+    
+    function factorielle(n) {
+        if (n === 0 || n === 1) return 1;
+        let res = 1; for (let i = 2; i <= n; i++) res *= i;
+        return res;
+    }
+
+    function estPremier(n) {
+        if (n <= 1) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) { if (n % i === 0) return false; }
+        return true;
+    }
+
+    function genererFibonacci(n) {
+        let suite = [0, 1];
+        for (let i = 2; i < n; i++) suite.push(suite[i-1] + suite[i-2]);
+        return suite;
+    }
+
+    // --- 2. AFFICHAGE DANS LA PAGE ---
+    const zoneAffichage = document.getElementById('affichage');
+
+    function afficher(titre, contenu) {
+        zoneAffichage.innerHTML += `<h2>${titre}</h2><div class="resultat">${contenu}</div>`;
+    }
+
+    // Exécution et affichage
+    afficher("Inverser 'JavaScript'", inverserChaine("JavaScript"));
+    afficher("Nombre de caractères dans 'Hello World'", compterCaracteres("Hello World"));
+    afficher("Capitaliser 'le petit chat'", capitaliserMots("le petit chat"));
+    
+    const mesNombres = [10, 5, 25, 2];
+    afficher("Max et Min de [10, 5, 25, 2]", `Max: ${trouverMax(mesNombres)}, Min: ${trouverMin(mesNombres)}`);
+    afficher("Somme du tableau", sommeTableau(mesNombres));
+    
+    afficher("Factorielle de 5", factorielle(5));
+    afficher("Est-ce que 17 est premier ?", estPremier(17) ? "Oui" : "Non");
+    afficher("Fibonacci (10 termes)", genererFibonacci(10).join(', '));
+
+</script>
+</body>
+</html>
